@@ -153,6 +153,118 @@
 
   @media (max-width:420px){ .phones{grid-template-columns:1fr} .frame{padding:56px 16px} }
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} .reveal{opacity:1;transform:none} }
+
+  /* ================= EXTRA ANIMATIONS ================= */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:90;
+            background:linear-gradient(90deg,var(--gold),#f1d79a,var(--gold))}
+
+  /* Toran: marigold strings + mango leaves */
+  .toran{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;
+         pointer-events:none;z-index:5;padding:0 6px}
+  .toran::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;
+         background:radial-gradient(circle,#f39c1d 45%,transparent 50%) 0 0/10px 10px repeat-x}
+  .toran span{position:relative;display:block;transform-origin:top center;
+         animation:toranSwing 3s ease-in-out infinite;animation-delay:var(--d,0s)}
+  .toran .str{width:10px;height:var(--h,50px);
+         background:radial-gradient(circle,#f39c1d 45%,transparent 50%) 0 0/10px 10px repeat-y}
+  .toran .str::after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-6px;width:12px;height:12px;
+         border-radius:50%;background:#e0601a;box-shadow:0 0 8px #f39c1d}
+  .toran .leaf{width:14px;height:28px;margin-top:4px;background:#5f8f4e;border-radius:0 0 50% 50% / 0 0 100% 100%}
+  @keyframes toranSwing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+
+  /* Intro */
+  .dust{position:absolute;width:4px;height:4px;border-radius:50%;background:#f3d9a4;
+        box-shadow:0 0 6px #f3d9a4;opacity:0;animation:dust linear infinite;pointer-events:none}
+  @keyframes dust{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-80px)}}
+  .intro-names{animation:fadeDown 1.2s ease both}
+  .intro-text{animation:fadeDown 1.2s .2s ease both}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-25px)}}
+  .envelope{animation:envIn 1s .4s cubic-bezier(.2,.7,.3,1.3) both, envFloat 3s 1.4s ease-in-out infinite}
+  @keyframes envIn{from{opacity:0;scale:.6}}
+  @keyframes envFloat{50%{translate:0 -8px}}
+  body.opened .seal{animation:none;transform:translateX(-50%) scale(1.9) rotate(25deg);opacity:0;
+                    transition:transform .5s ease,opacity .5s ease}
+
+  /* Hero names letter-by-letter + glow */
+  .hero-names .ch{display:inline-block;opacity:0;transform:translateY(40px) rotate(10deg)}
+  body.opened .hero-names .ch{animation:chIn .7s cubic-bezier(.2,.7,.3,1.4) forwards;
+                              animation-delay:calc(var(--i)*70ms + 1.3s)}
+  @keyframes chIn{to{opacity:1;transform:none}}
+  .hero-names,footer .script{animation:goldGlow 3.5s ease-in-out infinite}
+  @keyframes goldGlow{0%,100%{text-shadow:0 0 0 rgba(217,164,74,0)}50%{text-shadow:0 0 18px rgba(217,164,74,.7)}}
+
+  /* Avatar pop-in + second ring */
+  body.opened .avatar-frame{animation:popIn 1.1s 1.5s cubic-bezier(.2,.7,.3,1.3) both}
+  @keyframes popIn{from{opacity:0;transform:scale(.4) rotate(-14deg)}}
+  .avatar-ring::after{content:"";position:absolute;inset:-12px;border-radius:50%;
+                      border:2px dotted var(--gold-l);animation:avSpin 18s linear infinite reverse}
+
+  /* Dividers + corner florals */
+  .divider svg{animation:spinSlow 9s linear infinite}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  .divider::before{transform:scaleX(0);transform-origin:right;transition:transform 1.2s ease .4s}
+  .divider::after{transform:scaleX(0);transform-origin:left;transition:transform 1.2s ease .4s}
+  .reveal.show .divider::before,.reveal.show .divider::after{transform:scaleX(1)}
+  .frame.show .corner{animation:cornerIn 1.2s ease both, cornerSway 5s 1.2s ease-in-out infinite}
+  @keyframes cornerIn{from{scale:0;opacity:0}}
+  @keyframes cornerSway{50%{rotate:5deg}}
+
+  /* Countdown */
+  .cd-box{perspective:300px;animation:boxGlow 3s ease-in-out infinite}
+  .cd-box:nth-child(2){animation-delay:.4s}.cd-box:nth-child(3){animation-delay:.8s}.cd-box:nth-child(4){animation-delay:1.2s}
+  @keyframes boxGlow{50%{box-shadow:0 0 0 3px rgba(184,144,74,.25),0 8px 18px rgba(122,48,70,.12)}}
+  .cd-box b.flip{animation:flip .5s ease}
+  @keyframes flip{from{transform:rotateX(90deg);opacity:0}}
+
+  /* Reveal variants */
+  .reveal.from-left{transform:translateX(-70px)}
+  .reveal.from-right{transform:translateX(70px)}
+  .reveal.zoom{transform:scale(.85)}
+  .reveal.show{opacity:1;transform:none}
+
+  /* Event cards */
+  .day .event{opacity:0;translate:0 35px;
+     transition:opacity .7s ease calc(var(--i,0)*.2s + .3s),
+                translate .8s cubic-bezier(.2,.7,.3,1.3) calc(var(--i,0)*.2s + .3s),
+                transform .3s, box-shadow .3s}
+  .day.show .event{opacity:1;translate:0 0}
+  .event:hover{box-shadow:0 14px 26px rgba(122,48,70,.15)}
+  .event .ico{display:inline-block;animation:icoBob 2.6s ease-in-out infinite}
+  .event:nth-child(2) .ico{animation-delay:.6s}
+  @keyframes icoBob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-8deg)}75%{transform:translateY(-3px) rotate(8deg)}}
+  .day-title{position:relative;overflow:hidden}
+  .day-title::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+     background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:shine 3.5s ease-in-out infinite}
+  @keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+
+  /* "weds" heartbeat */
+  .weds{animation:beat 1.6s ease-in-out infinite, goldGlow 3.5s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+
+  /* Buttons */
+  .btn-main{animation:btnPulse 2.4s infinite}
+  @keyframes btnPulse{0%{box-shadow:0 0 0 0 rgba(122,48,70,.45)}100%{box-shadow:0 0 0 16px rgba(122,48,70,0)}}
+  .phones a{transition:transform .25s, background .3s, color .3s}
+  .phones a:hover{transform:translateY(-3px)}
+
+  /* Marigold petals, tap sparkles, confetti, diyas */
+  .petal.marigold{background:radial-gradient(circle at 30% 30%,#ffd27a,#f39c1d)}
+  .tap-spark{position:fixed;z-index:120;pointer-events:none;font-size:14px;color:var(--gold);
+             margin:-9px 0 0 -6px;animation:tapFly .8s ease-out forwards}
+  .tap-spark.h{color:#e0607a}
+  @keyframes tapFly{to{transform:translate(var(--x),var(--y)) scale(.3) rotate(180deg);opacity:0}}
+  .confetti{position:fixed;inset:0;z-index:110;pointer-events:none}
+  .diyas{margin-top:18px}
+  .diyas span{display:inline-block;font-size:28px;margin:0 8px;
+              animation:diyaFloat 3s ease-in-out infinite, flicker 1.1s ease-in-out infinite alternate}
+  .diyas span:nth-child(even){animation-delay:.8s,.3s}
+  @keyframes diyaFloat{50%{transform:translateY(-6px)}}
+  @keyframes flicker{from{filter:drop-shadow(0 0 4px #ffb347)}to{filter:drop-shadow(0 0 14px #ffcf6e)}}
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal,.hero-names .ch,.day .event{opacity:1!important;transform:none!important;translate:none!important}
+    .divider::before,.divider::after{transform:none!important}
+  }
 </style>
 </head>
 <body>
@@ -388,6 +500,132 @@
     if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
   }), { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // Toran garlands on intro + hero
+  function toran(parent, n) {
+    const t = document.createElement('div'); t.className = 'toran';
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span');
+      s.className = i % 2 ? 'leaf' : 'str';
+      s.style.setProperty('--h', (30 + Math.random() * 30) + 'px');
+      s.style.setProperty('--d', (-Math.random() * 3) + 's');
+      t.appendChild(s);
+    }
+    parent.prepend(t);
+  }
+  const count = innerWidth < 500 ? 13 : 21;
+  toran($('#intro'), count);
+  toran($('section'), count);
+
+  // Golden dust on intro
+  if (!reduce) for (let i = 0; i < 30; i++) {
+    const d = document.createElement('span'); d.className = 'dust';
+    d.style.left = Math.random() * 100 + '%';
+    d.style.top = (20 + Math.random() * 80) + '%';
+    d.style.animationDuration = (4 + Math.random() * 5) + 's';
+    d.style.animationDelay = (-Math.random() * 6) + 's';
+    $('#intro').appendChild(d);
+  }
+
+  // Split names into letters
+  const nm = $('.hero-names');
+  nm.innerHTML = [...nm.textContent].map((c, i) =>
+    c === ' ' ? ' ' : `<span class="ch" style="--i:${i}">${c === '&' ? '&amp;' : c}</span>`).join('');
+
+  // Reveal directions + card stagger
+  $$('.day').forEach((d, i) => {
+    d.classList.add(i % 2 ? 'from-right' : 'from-left');
+    $$('.event', d).forEach((e, j) => e.style.setProperty('--i', j));
+  });
+  $$('.frame.reveal').forEach(f => f.classList.add('zoom'));
+
+  // Countdown flip when a number changes
+  ['d', 'h', 'm', 's'].forEach(id => {
+    const el = document.getElementById(id); if (!el) return;
+    el.dataset.v = el.textContent;
+    new MutationObserver(() => {
+      if (el.textContent === el.dataset.v) return;
+      el.dataset.v = el.textContent;
+      el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip');
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+
+  // Diyas in footer
+  const di = document.createElement('div'); di.className = 'diyas';
+  di.innerHTML = '<span>🪔</span>'.repeat(5);
+  $('footer').appendChild(di);
+
+  // Scroll progress bar
+  const bar = document.createElement('div'); bar.id = 'progress'; document.body.appendChild(bar);
+  addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+  }, { passive: true });
+
+  if (reduce) return;
+
+  // Confetti burst
+  function confetti() {
+    const c = document.createElement('canvas'); c.className = 'confetti'; document.body.appendChild(c);
+    const x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight;
+    const cols = ['#b8904a', '#d9bb82', '#7a3046', '#e8a5b0', '#f39c1d', '#fff3d6'];
+    const P = Array.from({ length: 150 }, () => ({
+      x: W / 2, y: H * 0.45, vx: (Math.random() - .5) * 15, vy: -4 - Math.random() * 15,
+      s: 4 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .3,
+      c: cols[Math.random() * cols.length | 0]
+    }));
+    let t = 0;
+    (function frame() {
+      x.clearRect(0, 0, W, H);
+      P.forEach(p => {
+        p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c;
+        x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore();
+      });
+      if (++t < 200) requestAnimationFrame(frame); else c.remove();
+    })();
+  }
+
+  // On opening: confetti + marigold petals
+  let fired = false;
+  function onOpen() {
+    if (fired) return; fired = true;
+    setTimeout(confetti, 500);
+    for (let i = 0; i < 10; i++) {
+      const p = document.createElement('div'); p.className = 'petal marigold';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = 9 + Math.random() * 7 + 's';
+      p.style.animationDelay = Math.random() * 12 + 's';
+      const s = 8 + Math.random() * 8; p.style.width = p.style.height = s + 'px';
+      document.body.appendChild(p);
+    }
+  }
+  const ob = $('#openBtn');
+  ob.addEventListener('click', onOpen);
+  ob.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') onOpen(); });
+
+  // Sparkles + hearts wherever a guest taps
+  document.addEventListener('pointerdown', e => {
+    if (!document.body.classList.contains('opened')) return;
+    for (let i = 0; i < 8; i++) {
+      const s = document.createElement('span');
+      s.className = 'tap-spark' + (i % 2 ? ' h' : '');
+      s.textContent = i % 2 ? '♥' : '✦';
+      const a = i / 8 * Math.PI * 2, r = 30 + Math.random() * 25;
+      s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+      s.style.setProperty('--x', Math.cos(a) * r + 'px');
+      s.style.setProperty('--y', Math.sin(a) * r + 'px');
+      document.body.appendChild(s); setTimeout(() => s.remove(), 850);
+    }
+  });
+})();
 </script>
 </body>
 </html>
